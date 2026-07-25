@@ -1,16 +1,18 @@
-# Secure Cloud Computing - Portfolio 2
-## AWS Infrastructure with Terraform
+# AWS Secure Cloud Infrastructure — Terraform
 
-**Student:** Ricky Marques
-**Student ID:** MAR23566571
-**Module:** CMP020X308A
-**Due Date:** 07 January 2026
+A modular Terraform project that provisions a secure, scalable AWS environment for an organization with 6 distinct teams, each with its own network placement and least-privilege access requirements.
 
 ---
 
 ## Project Overview
 
-This Terraform project implements a secure, scalable AWS infrastructure for an organization with 6 distinct teams, each with specific security and access requirements.
+This project models a realistic multi-team AWS environment and codifies it end-to-end with Terraform: networking, security groups, IAM, compute, and storage are each isolated into their own module and composed together in the root configuration.
+
+The focus is on applying core cloud security principles in a real deployable stack:
+
+- **Defense in depth** — network segmentation, security groups scoped per team, and encryption layered on top of IAM controls
+- **Least privilege** — every team gets a purpose-built IAM policy instead of broad, shared permissions
+- **Secure by default** — encryption at rest and in transit, IMDSv2, MFA enforcement, and full traffic logging are built into the base configuration, not bolted on afterward
 
 ## Architecture
 
@@ -57,29 +59,28 @@ terraform_aws_scc/
 ├── outputs.tf                 # Output values
 ├── terraform.tfvars           # Variable values
 ├── README.md                  # This file
-├── modules/
-│   ├── vpc/                   # VPC, subnets, IGW, NAT, Flow Logs
-│   │   ├── main.tf
-│   │   ├── variables.tf
-│   │   └── outputs.tf
-│   ├── security/              # Security groups for all teams
-│   │   ├── main.tf
-│   │   ├── variables.tf
-│   │   └── outputs.tf
-│   ├── iam/                   # IAM users, groups, policies, roles
-│   │   ├── main.tf
-│   │   ├── variables.tf
-│   │   └── outputs.tf
-│   ├── compute/               # EC2, ASG, ALB, Launch Template
-│   │   ├── main.tf
-│   │   ├── variables.tf
-│   │   ├── outputs.tf
-│   │   └── user_data.sh
-│   └── storage/               # S3 buckets, KMS keys
-│       ├── main.tf
-│       ├── variables.tf
-│       └── outputs.tf
-└── scripts/                   # Helper scripts
+└── modules/
+    ├── vpc/                   # VPC, subnets, IGW, NAT, Flow Logs
+    │   ├── main.tf
+    │   ├── variables.tf
+    │   └── outputs.tf
+    ├── security/               # Security groups for all teams
+    │   ├── main.tf
+    │   ├── variables.tf
+    │   └── outputs.tf
+    ├── iam/                    # IAM users, groups, policies, roles
+    │   ├── main.tf
+    │   ├── variables.tf
+    │   └── outputs.tf
+    ├── compute/                # EC2, ASG, ALB, Launch Template
+    │   ├── main.tf
+    │   ├── variables.tf
+    │   ├── outputs.tf
+    │   └── user_data.sh
+    └── storage/                # S3 buckets, KMS keys
+        ├── main.tf
+        ├── variables.tf
+        └── outputs.tf
 ```
 
 ## Quick Start
@@ -172,13 +173,6 @@ aws iam add-user-to-group --user-name sales-test \
 terraform destroy
 ```
 
-## Learning Outcomes
-
-- **LO2**: Cloud asset identification via Terraform modules
-- **LO3**: Vulnerability detection via security groups, IAM policies
-- **LO4**: Auto-scaling and load balancing implementation
-- **LO5**: Security incident response via Flow Logs, CloudWatch
-
 ## Cost Estimation
 
 | Resource | Monthly Cost |
@@ -192,4 +186,4 @@ terraform destroy
 
 ## License
 
-Educational project for Secure Cloud Computing module.
+Licensed under the Apache License 2.0 — see [LICENSE](../LICENSE).
